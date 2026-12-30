@@ -41,6 +41,16 @@ export function moment(isoTime: string): string {
   });
 }
 
+const ADD_ONS: Partial<Record<string, string>> = {
+  adventure_sports: "Adventure Sports",
+  pre_existing_waiver: "Pre-Existing Condition Waiver",
+  electronics_plus: "Electronics Plus",
+};
+
+export function addOn(identifier: string): string {
+  return ADD_ONS[identifier] ?? words(identifier);
+}
+
 export function words(identifier: string): string {
   const spaced = identifier.replaceAll("_", " ");
   return spaced.charAt(0).toUpperCase() + spaced.slice(1);

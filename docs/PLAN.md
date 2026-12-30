@@ -181,12 +181,12 @@ Refusals use 404 for an unknown id, 409 for the wrong state, 422 for invalid inp
 
 **Success criteria:**
 
-- [ ] Vitest tests cover each state of the page: waiting, in progress with steps arriving, waiting for sign-off (the sign-off sends the chosen handler and the page updates), and decided as approved and paid, declined and referred
-- [ ] Playwright: CLM-1001's page shows the story, the 3 items, the 4 documents, the Premium policy and the earlier claim CLM-0412
-- [ ] Playwright: as the test plays the agent through the API (start, steps, approve $420.00, pay), the steps appear on the open page without a reload, then the decision and "Paid $420.00"
-- [ ] Playwright: after the test approves CLM-1002 for $1,150.00 and its payment is refused, the page shows Waiting for sign-off; choosing Dana Whitfield and Sign off shows Decided, Paid $1,150.00 and signed off by Dana Whitfield
-- [ ] `npm run check` passes, with vitest coverage of 80% or more
-- [ ] With the Playwright MCP server: a claim page for each decision reads well in light and in dark mode, and long documents and tool results don't break the layout
+- [x] Vitest tests cover each state of the page: waiting, in progress with steps arriving, waiting for sign-off (the sign-off sends the chosen handler and the page updates), and decided as approved and paid, declined and referred
+- [x] Playwright: CLM-1001's page shows the story, the 3 items, the 4 documents, the Premium policy and the earlier claim CLM-0412
+- [x] Playwright: as the test plays the agent through the API (start, steps, approve $420.00, pay), the steps appear on the open page without a reload, then the decision and "Paid $420.00"
+- [x] Playwright: after the test approves CLM-1002 for $1,150.00 and its payment is refused, the page shows Waiting for sign-off; choosing Dana Whitfield and Sign off shows Decided, Paid $1,150.00 and signed off by Dana Whitfield
+- [x] `npm run check` passes, with vitest coverage of 80% or more
+- [x] With the Playwright MCP server: a claim page for each decision reads well in light and in dark mode, and long documents and tool results don't break the layout
 
 ## Phase 6: The pilot end to end
 
