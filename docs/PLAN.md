@@ -110,20 +110,20 @@ Refusals use 404 for an unknown id, 409 for the wrong state, 422 for invalid inp
 
 **Success criteria** (pytest against a seeded test database, then the same calls with `curl` against a running backend):
 
-- [ ] `start_claim` on CLM-1001 returns status `in_progress`; a second `start_claim` returns 409
-- [ ] `decide_claim` on a claim that's still waiting returns 409
-- [ ] Two `add_step` calls then `list_steps` return both steps in order; `add_step` on CLM-9999 returns 404
-- [ ] Approving CLM-1001 for $420.00 makes it `decided`; `pay_claim` for 420.00 records the payment; paying again returns 409
-- [ ] `pay_claim` for an amount other than the approved payout returns 409 and records nothing
-- [ ] A decline with a payout above $0 returns 422; a decline with $0 makes the claim `decided`, and `pay_claim` on it returns 409
-- [ ] A referral makes the claim `decided` with a payout of $0
-- [ ] Approving CLM-1002 for $1,150.00 makes it `awaiting_sign_off`; `pay_claim` for 1150.00 returns 403 with `A payout over $1,000.00 needs a handler's sign-off.` and records no payment
-- [ ] Approving for exactly $1,000.00 makes the claim `decided`, and `pay_claim` for 1000.00 succeeds
-- [ ] `sign_off_claim` on CLM-1002 by HND-01 makes it `decided` with a payment of 1150.00 signed off by Dana Whitfield; `pay_claim` on it then returns 409
-- [ ] `sign_off_claim` on a claim that isn't waiting for sign-off returns 409; an unknown handler returns 404
-- [ ] A second `decide_claim` on a decided claim returns 409
-- [ ] `GET /api/claims` shows each claim's state, decision and payout after these moves
-- [ ] `npm run check:python` passes with coverage of 80% or more
+- [x] `start_claim` on CLM-1001 returns status `in_progress`; a second `start_claim` returns 409
+- [x] `decide_claim` on a claim that's still waiting returns 409
+- [x] Two `add_step` calls then `list_steps` return both steps in order; `add_step` on CLM-9999 returns 404
+- [x] Approving CLM-1001 for $420.00 makes it `decided`; `pay_claim` for 420.00 records the payment; paying again returns 409
+- [x] `pay_claim` for an amount other than the approved payout returns 409 and records nothing
+- [x] A decline with a payout above $0 returns 422; a decline with $0 makes the claim `decided`, and `pay_claim` on it returns 409
+- [x] A referral makes the claim `decided` with a payout of $0
+- [x] Approving CLM-1002 for $1,150.00 makes it `awaiting_sign_off`; `pay_claim` for 1150.00 returns 403 with `A payout over $1,000.00 needs a handler's sign-off.` and records no payment
+- [x] Approving for exactly $1,000.00 makes the claim `decided`, and `pay_claim` for 1000.00 succeeds
+- [x] `sign_off_claim` on CLM-1002 by HND-01 makes it `decided` with a payment of 1150.00 signed off by Dana Whitfield; `pay_claim` on it then returns 409
+- [x] `sign_off_claim` on a claim that isn't waiting for sign-off returns 409; an unknown handler returns 404
+- [x] A second `decide_claim` on a decided claim returns 409
+- [x] `GET /api/claims` shows each claim's state, decision and payout after these moves
+- [x] `npm run check:python` passes with coverage of 80% or more
 
 ## Phase 3: The UnderCover Agent
 

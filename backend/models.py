@@ -2,10 +2,36 @@
 
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 Status = Literal["waiting", "in_progress", "awaiting_sign_off", "decided"]
 DecisionKind = Literal["approve", "decline", "refer"]
+
+
+class StepIn(BaseModel):
+    kind: Literal["tool_call", "tool_result", "message"]
+    name: str
+    content: str
+
+
+class Step(StepIn):
+    step_id: int
+    created_at: str
+
+
+class DecisionIn(BaseModel):
+    decision: DecisionKind
+    payout: float = Field(ge=0)
+    reasons: str = Field(min_length=1)
+    policy_section: str = Field(min_length=1)
+
+
+class PaymentIn(BaseModel):
+    amount: float = Field(gt=0)
+
+
+class SignOffIn(BaseModel):
+    handler_id: str
 
 
 class Item(BaseModel):
