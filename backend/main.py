@@ -223,6 +223,8 @@ def list_steps(claim_id: str, connection: Db) -> list[Step]:
 def decide_claim(claim_id: str, decision: DecisionIn, connection: Db) -> Claim:
     """Approve, decline or refer a claim in progress, with the payout and reasons."""
     payout = round(decision.payout, 2)
+    if decision.decision == "approve" and not payout:
+        raise HTTPException(422, "An approval has a payout above $0.00.")
     if decision.decision != "approve" and payout:
         raise HTTPException(422, "A decline or a referral has a payout of $0.00.")
     over_limit = decision.decision == "approve" and payout > PAYOUT_LIMIT

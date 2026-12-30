@@ -97,6 +97,22 @@ it("shows the agent's steps as they arrive", async () => {
   ).toBeDefined();
 });
 
+it("keeps showing steps that arrive after the decision", async () => {
+  vi.useFakeTimers();
+  const claim = decided("approve", 420, {});
+  const routes = routesFor(claim, steps.slice(0, 2));
+  stubFetch(routes);
+  renderAt("/claims/CLM-1001");
+  await act(() => vi.advanceTimersByTimeAsync(0));
+  expect(screen.getByText("Read the claim")).toBeDefined();
+
+  routes["/api/claims/CLM-1001/steps"] = steps;
+  await act(() => vi.advanceTimersByTimeAsync(1000));
+  expect(
+    screen.getByText("Approved and paid $420.00 under Section 3."),
+  ).toBeDefined();
+});
+
 it("shows a refused payment in the steps", async () => {
   stubFetch(
     routesFor(awaitingSignOff, [

@@ -43,7 +43,7 @@ Amounts are in US dollars, to the cent.
 Call `decide_claim` with:
 
 - `decision`: `approve`, `decline` or `refer`
-- `payout`: the amount to pay for an approval, or 0 for a decline or a referral
+- `payout`: the amount to pay for an approval, which is more than 0, or 0 for a decline or a referral
 - `reasons`: two or three plain sentences a handler can check, with the working for the payout
 - `policy_section`: the section of the wording the decision rests on, such as `3. Trip Delay`
 

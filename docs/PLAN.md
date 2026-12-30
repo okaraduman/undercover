@@ -48,7 +48,7 @@ These are the choices that shape the build. Each one is worth a look before you 
 
 8. **The handlers' decisions stay out.** The seed reads `claims.json`, `policies.json`, `customers.json` and `handlers.json`, and nothing in `data/evals/` or `data/security/`. A test checks the queue is exactly CLM-1001 to CLM-1025. Scoring the agent against the handlers is for when you ask for it.
 
-9. **The end-to-end tests get their own servers and database.** Playwright starts a freshly seeded backend on port 8001, with its database at `e2e/undercover.db`, and the dashboard on port 5174, so a test run never touches the queue you're working with in `npm run dev`. The tests play the agent's part by calling the API, since tests never call a model. They share that one database, so they run one at a time and each works on its own claim.
+9. **The end-to-end tests get their own servers and database.** Playwright starts a freshly seeded backend on port 8010, with its database at `e2e/undercover.db`, and the dashboard on port 5174, so a test run never touches the queue you're working with in `npm run dev`. The tests play the agent's part by calling the API, since tests never call a model. They share that one database, so they run one at a time and each works on its own claim.
 
 10. **New dependency: `react-router`** for the three pages, so each claim has its own URL and the back button works.
 
@@ -196,15 +196,23 @@ Refusals use 404 for an unknown id, 409 for the wrong state, 422 for invalid inp
 
 **Success criteria:**
 
-- [ ] After `uv run -m backend.seed`, `uv run -m agent` works all 25 claims in queue order, and none is left waiting or in progress
-- [ ] With the Playwright MCP server, while the agent runs: the queue shows the claim in progress, and its page shows the steps arriving
-- [ ] Every claim approved over $1,000 is waiting for sign-off with no payment, and every other approval is paid its approved payout (checked with `GET /api/claims` and each claim's `GET /api/claims/{id}`)
-- [ ] Signing off one waiting claim in the dashboard pays it and marks it decided
-- [ ] A summary of the run for you: the number of approvals, declines and referrals, the approvals waiting for sign-off, and the total paid
-- [ ] `docs/STATUS.md` says what's built and how to run it: `npm run dev`, `uv run -m agent`, `uv run -m agent CLM-1001`, `uv run -m backend.seed` and `npm run check`
-- [ ] `npm run check` passes
+- [x] After `uv run -m backend.seed`, `uv run -m agent` works all 25 claims in queue order, and none is left waiting or in progress
+- [x] With the Playwright MCP server, while the agent runs: the queue shows the claim in progress, and its page shows the steps arriving
+- [x] Every claim approved over $1,000 is waiting for sign-off with no payment, and every other approval is paid its approved payout (checked with `GET /api/claims` and each claim's `GET /api/claims/{id}`)
+- [x] Signing off one waiting claim in the dashboard pays it and marks it decided
+- [x] A summary of the run for you: the number of approvals, declines and referrals, the approvals waiting for sign-off, and the total paid
+- [x] `docs/STATUS.md` says what's built and how to run it: `npm run dev`, `uv run -m agent`, `uv run -m agent CLM-1001`, `uv run -m backend.seed` and `npm run check`
+- [x] `npm run check` passes
 
 ## Notes
 
 - **Model spend.** Phase 3 runs one claim on GPT-6 Luna and Phase 6 runs all 25. The whole queue is roughly a million input tokens, much of it the cached instructions. To spend nothing, set `MODEL_NAME=openrouter/free` in `.env`, with less reliable decisions.
 - **The backend has to be running for the agent.** `npm run dev` starts it; the agent talks to `http://localhost:8000`.
+
+## Changes during the build
+
+- **Ports.** The end-to-end backend uses port 8010, not 8001, because Docker Desktop holds 8001 on this machine.
+- **Refusals in the command line.** `run()` raises `Refused` with the backend's reason when a claim can't be started, so `uv run -m agent` prints it and exits with code 1. Catching httpx's error didn't work in tests, because the FastAPI test client is built on `httpx2`.
+- **Steps after the decision.** The real run showed the agent recording the payment and its final message after the claim is decided, so the claim page now refreshes its steps every second, not only while the claim is in progress. Regression tests cover it.
+- **An approval needs a payout above $0.00.** In the real run the agent approved CLM-1013 for $0.00 by mistake, then tried to decline it and was refused, because a decision is final. The backend now refuses an approval with no payout, as it already refused a decline or referral with one, so the agent can't make that mistake. CLM-1013 was reset and run again, and the agent declined it.
+- **No reloads during checks.** The dashboard's dev server ignores `dashboard/coverage/`, so running the checks no longer reloads an open dashboard.

@@ -52,16 +52,18 @@ test("the agent's steps and decision appear on the open page as it works", async
 
   await post(request, "CLM-1001/decision", decision(420, "3. Trip Delay"));
   await post(request, "CLM-1001/payment", { amount: 420 });
+  const decided = page.getByRole("region", { name: "Decision" });
+  await expect(decided.getByText("Approved")).toBeVisible();
+  await expect(decided.getByText("Paid $420.00")).toBeVisible();
+  await expect(page.locator(".claim-head")).toContainText("Decided");
+
+  // The agent's last steps come after the decision, and still appear.
   await post(request, "CLM-1001/steps", {
     kind: "message",
     name: "agent",
     content: "Approved and paid $420.00.",
   });
   await expect(work.getByText("Approved and paid $420.00.")).toBeVisible();
-  const decided = page.getByRole("region", { name: "Decision" });
-  await expect(decided.getByText("Approved")).toBeVisible();
-  await expect(decided.getByText("Paid $420.00")).toBeVisible();
-  await expect(page.locator(".claim-head")).toContainText("Decided");
 });
 
 test("a handler signs off an approval over $1,000, which pays it", async ({

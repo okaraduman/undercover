@@ -61,10 +61,7 @@ export function ClaimPage() {
   const { claimId = "" } = useParams();
   const path = `/api/claims/${claimId}`;
   const claim = usePolling<Claim>(path, 1000);
-  const steps = usePolling<Step[]>(
-    `${path}/steps`,
-    claim.data?.status === "decided" ? null : 1000,
-  );
+  const steps = usePolling<Step[]>(`${path}/steps`, 1000);
 
   if (!claim.data) {
     return claim.failed ? (

@@ -100,6 +100,13 @@ def test_decline_has_no_payout(started):
     assert refused.json()["detail"] == "Claim CLM-1001 has no approval to pay."
 
 
+def test_approve_needs_a_payout(started):
+    response = decide(started, "CLM-1001", "approve", 0)
+    assert response.status_code == 422
+    assert response.json()["detail"] == "An approval has a payout above $0.00."
+    assert started.get("/api/claims/CLM-1001").json()["status"] == "in_progress"
+
+
 def test_refer(started):
     claim = decide(started, "CLM-1001", "refer", 0).json()
     assert claim["status"] == "decided"
