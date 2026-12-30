@@ -160,12 +160,12 @@ Refusals use 404 for an unknown id, 409 for the wrong state, 422 for invalid inp
 
 **Success criteria:**
 
-- [ ] Vitest tests with a stubbed `fetch` cover the queue (rows, state labels, counts, money as `$1,150.00`), the instructions page, and the message shown when the backend is down
-- [ ] Playwright: the queue shows 25 claims with CLM-1001 first, and a count of 25 waiting
-- [ ] Playwright: the instructions page shows the instructions and the policy wording, with no inputs or buttons to change them
-- [ ] Playwright: after a test starts a claim through the API, the queue shows it as In progress without a reload
-- [ ] `npm run check:python` still passes, and `npm run check:ts` and `npm run e2e` pass, with vitest coverage of 80% or more
-- [ ] With the Playwright MCP server on `npm run dev`: the queue at localhost:5173 uses the brand's fonts and colors, and reads well in light and in dark mode (checked with screenshots)
+- [x] Vitest tests with a stubbed `fetch` cover the queue (rows, state labels, counts, money as `$1,150.00`), the instructions page, and the message shown when the backend is down
+- [x] Playwright: the queue shows 25 claims with CLM-1001 first, and a count of 25 waiting
+- [x] Playwright: the instructions page shows the instructions and the policy wording, with no inputs or buttons to change them
+- [x] Playwright: after a test starts a claim through the API, the queue shows it as In progress without a reload
+- [x] `npm run check:python` still passes, and `npm run check:ts` and `npm run e2e` pass, with vitest coverage of 80% or more
+- [x] With the Playwright MCP server on `npm run dev`: the queue at localhost:5173 uses the brand's fonts and colors, and reads well in light and in dark mode (checked with screenshots)
 
 ## Phase 5: The claim page
 

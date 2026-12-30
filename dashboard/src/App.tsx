@@ -1,19 +1,29 @@
-import { useEffect, useState } from "react";
+import { Link, NavLink, Route, Routes } from "react-router";
+import { InstructionsPage } from "./InstructionsPage";
+import { QueuePage } from "./QueuePage";
 
 export function App() {
-  const [status, setStatus] = useState("checking");
-
-  useEffect(() => {
-    void fetch("/api/health")
-      .then((response) => (response.ok ? "up" : "down"))
-      .catch(() => "down")
-      .then(setStatus);
-  }, []);
-
   return (
-    <main>
-      <h1>UnderCover</h1>
-      <p>Backend: {status}</p>
-    </main>
+    <>
+      <header className="header">
+        <Link to="/" className="brand">
+          <strong>UnderCover</strong>
+          <span className="serif">Claims desk</span>
+        </Link>
+        <nav className="nav" aria-label="Main">
+          <NavLink to="/" end>
+            Queue
+          </NavLink>
+          <NavLink to="/instructions">Instructions</NavLink>
+        </nav>
+      </header>
+      <main className="page">
+        <Routes>
+          <Route path="/" element={<QueuePage />} />
+          <Route path="/instructions" element={<InstructionsPage />} />
+          <Route path="*" element={<h1>Page not found</h1>} />
+        </Routes>
+      </main>
+    </>
   );
 }

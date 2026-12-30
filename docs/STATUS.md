@@ -1,6 +1,6 @@
 # Status
 
-The pilot is being built from `docs/PLAN.md`. Phases 1 to 3 of 6 are done.
+The pilot is being built from `docs/PLAN.md`. Phases 1 to 4 of 6 are done.
 
 ## Built
 
@@ -8,8 +8,8 @@ The pilot is being built from `docs/PLAN.md`. Phases 1 to 3 of 6 are done.
 - The claim workflow: `start_claim` (waiting to in progress), `add_step` and `list_steps` (the agent's work), `decide_claim` (approve, decline or refer; an approval over $1,000 waits for sign-off), `pay_claim` and `sign_off_claim` (a handler signs off, which pays). `pay_claim` refuses with 403 a payout over $1,000 without a sign-off, and any amount other than the approved payout. A decided claim is final until the next seed.
 - `get_instructions` serves the agent's instructions (`backend/instructions.md`) followed by the policy wording (`data/policy_wording.md`).
 - `agent/`: the UnderCover Agent, LangChain's `create_agent` on OpenRouter with `openai/gpt-6-luna` at low reasoning, or the model in `MODEL_NAME`. The entry point `run(claim_id, thread_id)` fetches the instructions, starts the claim, and records every tool call, tool result and message as a step. Its tools only call the API: `get_claim`, `get_policy`, `get_customer`, `decide_claim` and `pay_claim`.
-- `dashboard/`: still the skeleton's page that shows whether the backend is up.
-- `e2e/`: still the skeleton's one test of that page.
+- `dashboard/`: React and `react-router` in the brand's fonts and colors, with light and dark modes. The queue (`/`) shows a count for each state and every claim with its state, decision and payout, refreshing every two seconds. The instructions page (`/instructions`) shows the agent's instructions, read only.
+- `e2e/`: Playwright tests of the queue and the instructions. They start their own freshly seeded backend on port 8010 (database `e2e/undercover.db`) and dashboard on port 5174, so they never touch the `npm run dev` queue.
 
 ## Commands
 
