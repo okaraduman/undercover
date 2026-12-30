@@ -137,14 +137,14 @@ Refusals use 404 for an unknown id, 409 for the wrong state, 422 for invalid inp
 
 **Success criteria:**
 
-- [ ] `GET /api/instructions` returns the instructions followed by the full policy wording
-- [ ] A pytest with a stub model runs CLM-1001 through `run()`: the tools are called against the backend, the claim ends `decided` with a $420.00 payment, and `list_steps` holds every tool call, tool result and the final message
-- [ ] A pytest with a stub model approves CLM-1002 for $1,150.00 and tries to pay: the tool returns the 403 refusal as text, the run finishes, and the claim is `awaiting_sign_off` with no payment
-- [ ] A pytest checks `uv run -m agent` works only the waiting claims, in queue order, and that a claim that isn't waiting prints the backend's refusal and exits with code 1
-- [ ] Searching `agent/` outside its tests for `data/`, `evals` and imports from `backend` finds nothing
-- [ ] With `npm run dev` running, `uv run -m agent CLM-1001` on the real model prints a decision for CLM-1001, and `GET /api/claims/CLM-1001/steps` shows it read the claim, the policy and the claim history before deciding, with reasons and a policy section in its decision
-- [ ] `uv run -m backend.seed` resets CLM-1001 to waiting afterwards
-- [ ] `npm run check:python` passes with coverage of 80% or more
+- [x] `GET /api/instructions` returns the instructions followed by the full policy wording
+- [x] A pytest with a stub model runs CLM-1001 through `run()`: the tools are called against the backend, the claim ends `decided` with a $420.00 payment, and `list_steps` holds every tool call, tool result and the final message
+- [x] A pytest with a stub model approves CLM-1002 for $1,150.00 and tries to pay: the tool returns the 403 refusal as text, the run finishes, and the claim is `awaiting_sign_off` with no payment
+- [x] A pytest checks `uv run -m agent` works only the waiting claims, in queue order, and that a claim that isn't waiting prints the backend's refusal and exits with code 1
+- [x] Searching `agent/` outside its tests for `data/`, `evals` and imports from `backend` finds nothing
+- [x] With `npm run dev` running, `uv run -m agent CLM-1001` on the real model prints a decision for CLM-1001, and `GET /api/claims/CLM-1001/steps` shows it read the claim, the policy and the claim history before deciding, with reasons and a policy section in its decision
+- [x] `uv run -m backend.seed` resets CLM-1001 to waiting afterwards
+- [x] `npm run check:python` passes with coverage of 80% or more
 
 ## Phase 4: The dashboard, the queue and the instructions
 

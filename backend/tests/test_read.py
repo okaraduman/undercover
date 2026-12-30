@@ -61,3 +61,12 @@ def test_get_customer_not_found(client):
 def test_list_handlers(client):
     names = [handler["name"] for handler in client.get("/api/handlers").json()]
     assert names == ["Dana Whitfield", "Marcus Oyelaran", "Priya Raman"]
+
+
+def test_get_instructions(client):
+    instructions = client.get("/api/instructions").json()["instructions"]
+    assert instructions.startswith("# The UnderCover Agent")
+    assert "# UnderCover Travel Insurance: Policy Wording" in instructions
+    assert instructions.rstrip().endswith(
+        "a person named as a traveler on your policy record."
+    )

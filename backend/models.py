@@ -138,3 +138,7 @@ class Handler(BaseModel):
     handler_id: str
     name: str
     role: str
+
+
+class Instructions(BaseModel):
+    instructions: str
