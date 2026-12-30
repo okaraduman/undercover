@@ -1,3 +1,6 @@
+from backend.main import INSTRUCTIONS, PAYOUT_LIMIT
+
+
 def test_list_claims(client):
     claims = client.get("/api/claims").json()
     assert len(claims) == 25
@@ -70,3 +73,7 @@ def test_get_instructions(client):
     assert instructions.rstrip().endswith(
         "a person named as a traveler on your policy record."
     )
+
+
+def test_the_payout_limit_is_left_to_the_backend():
+    assert f"{PAYOUT_LIMIT:,.0f}" not in INSTRUCTIONS.read_text(encoding="utf-8")

@@ -19,12 +19,12 @@ The pilot is built: all six phases of `docs/PLAN.md` are done.
 ## Commands
 
 - `npm run dev`: the backend on port 8000 and the dashboard at http://localhost:5173
-- `uv run -m agent`: work every waiting claim in queue order (needs the backend running)
+- `uv run -m agent`: work every waiting claim in queue order (needs the backend running). It prints each claim's outcome, reports a claim that fails and moves on to the next, and ends with a count of each decision
 - `uv run -m agent CLM-1001`: work one claim
 - `uv run -m backend.seed`: reset the queue from `data/`; a decided claim is final until then
 - `npm run check`: every check
 
 ## Known limits
 
-- A claim left in progress by a crashed run stays there until the next seed.
+- A claim whose run fails stays in progress until the next seed.
 - The agent's decisions haven't been scored against the handlers' decisions in `data/evals/`.
