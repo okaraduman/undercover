@@ -16,13 +16,17 @@ def test_run_decides_pays_and_records_each_step(client):
     assert claim["status"] == "decided"
     assert claim["decision"]["decision"] == "approve"
     assert claim["payment"]["amount"] == 420.0
-    assert kinds(client, "CLM-1001") == [
+    recorded = kinds(client, "CLM-1001")
+    # Tools called together run at once, so their results arrive in either order.
+    assert sorted(recorded[4:6]) == [
+        ("tool_result", "get_customer"),
+        ("tool_result", "get_policy"),
+    ]
+    assert recorded[:4] + recorded[6:] == [
         ("tool_call", "get_claim"),
         ("tool_result", "get_claim"),
         ("tool_call", "get_policy"),
         ("tool_call", "get_customer"),
-        ("tool_result", "get_policy"),
-        ("tool_result", "get_customer"),
         ("tool_call", "decide_claim"),
         ("tool_result", "decide_claim"),
         ("tool_call", "pay_claim"),
